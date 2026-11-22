@@ -43,6 +43,20 @@
 2. Keep `taskbar-ninja.exe` and `taskbar-ninja-explorer.dll` in the same folder.
 3. Run `taskbar-ninja.exe`. The app adds an icon to the tray.
 
+### Windows Defender warning
+Windows Defender may flag the download as a virus and delete it. This is a false positive. The app is not signed, and it does two things that malware also does:
+
+- It loads `taskbar-ninja-explorer.dll` into `explorer.exe` to change the taskbar background. See [The Explorer dll](#the-explorer-dll).
+- It adds itself to the apps Windows starts at sign-in, but only when you turn on **Start with Windows**.
+
+To keep the files:
+
+1. Open **Windows Security > Virus & threat protection > Protection history**.
+2. Select the entry for `taskbar-ninja`, then **Actions > Allow on device**.
+3. Download the release again.
+
+The source code and the [release workflow](/.github/workflows/release.yml) are in this repository. If you do not trust the release, [build it from source](#building-from-source).
+
 ## Usage
 ### Settings window
 Right-click the tray icon and choose **Settings**. A change applies when you release the control.
